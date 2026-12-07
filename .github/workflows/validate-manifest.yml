@@ -11,6 +11,7 @@ on:
       - "tests/**"
       - "site/**"
       - "requirements-dev.txt"
+      - "assets/**"
       - ".github/workflows/**"
       - ".github/ISSUE_TEMPLATE/**"
   push:
@@ -22,6 +23,7 @@ on:
       - "tests/**"
       - "site/**"
       - "requirements-dev.txt"
+      - "assets/**"
       - ".github/workflows/**"
       - ".github/ISSUE_TEMPLATE/**"
   # Release assets can vanish or change without touching the manifest; the

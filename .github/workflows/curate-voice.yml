@@ -156,7 +156,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add manifest.json
+          git add manifest.json assets/
           git commit -q -F title.txt
           git push -q origin "$branch"
           url=$(gh pr create --repo "$REPO" --head "$branch" --title "$(cat title.txt)" --body-file pr.md)

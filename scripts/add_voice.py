@@ -176,6 +176,11 @@ def main(argv: list[str] | None = None) -> int:
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     add_to_manifest(manifest, build_item(args, digest, duration), _dt.date.today().isoformat())
     args.manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.manifest.resolve() == (_ROOT / "manifest.json").resolve():
+        # The README banner and pack cards count the voices; keep them in step.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from render_readme_art import main as render_art
+        render_art([])
 
     print(f"✓ {args.id}: {duration:.2f}s, sha256 {digest}")
     print(f"  upload: gh release upload {args.release} {wav.relative_to(_ROOT)} --repo {_REPO}")
