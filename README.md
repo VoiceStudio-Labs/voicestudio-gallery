@@ -5,8 +5,30 @@ a marketplace of ready-to-use **designed voices** and **community-contributed
 reference voices**, loaded by the app *after install* so the installer stays
 small and content can ship without an app release.
 
-**Browse it:** [voicestudio-labs.github.io/voicestudio-gallery](https://voicestudio-labs.github.io/voicestudio-gallery/)
-lists every voice, with the recorded ones playable in the browser.
+[![Validate gallery manifest](https://github.com/VoiceStudio-Labs/voicestudio-gallery/actions/workflows/validate-manifest.yml/badge.svg)](https://github.com/VoiceStudio-Labs/voicestudio-gallery/actions/workflows/validate-manifest.yml)
+
+**Browse it:**
+
+- [voicestudio.sh/voices](https://voicestudio.sh/voices): the voice gallery on
+  the VoiceStudio website.
+- [voicestudio-labs.github.io/voicestudio-gallery](https://voicestudio-labs.github.io/voicestudio-gallery/):
+  the plain listing built from this repo, with the recorded voices playable in
+  the browser.
+
+**At a glance:** 50 voices in 3 packs: 24 VoiceStudio Starter presets,
+2 recorded Community Voices and 24 World Voices across 12 languages.
+
+## Where this content shows up
+
+| Consumer | Reads | Ref |
+| --- | --- | --- |
+| VoiceStudio app (Gallery screen) | `manifest.json` over jsDelivr | `@main` |
+| [voicestudio.sh/voices](https://voicestudio.sh/voices) | `manifest.json` over jsDelivr | pinned commit |
+| Browse page (GitHub Pages) | `manifest.json` from this repo | each push to `main` |
+
+The website pins a specific gallery commit, so new voices appear on it after
+the pin in the website's `lib/data/gallery.ts` is bumped. The app picks them
+up from `main` within minutes.
 
 ## How the app loads this
 
@@ -54,6 +76,21 @@ CONTRIBUTING.md               # how to add your voice
   (`"female, middle-aged, low pitch, british accent"`). Tiny, instant, no audio.
 - **`voice`** — a *recorded* reference clip (audio) for cloning, hosted as a
   Release asset and referenced by URL + SHA-256.
+
+## Local development
+
+Python 3.11+:
+
+```bash
+python -m pip install -r requirements-dev.txt   # jsonschema, pytest, pyyaml
+python scripts/validate_manifest.py             # the same checks the app applies
+python -m pytest                                # tooling + issue-form tests
+python scripts/verify_voice_audio.py            # downloads every recorded clip (network)
+python site/build.py                            # builds the browse page into _site/
+```
+
+CI runs the first three on every pull request and weekly, so a release asset
+that disappears is caught before a user's download fails.
 
 ## Contributing
 
