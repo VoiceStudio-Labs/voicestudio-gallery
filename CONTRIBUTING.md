@@ -161,7 +161,9 @@ renders in the app". The gate verifies:
 Run it yourself before opening the PR:
 
 ```bash
-python scripts/validate_manifest.py        # pip install jsonschema for the schema pass
+python -m pip install -r requirements-dev.txt   # once: jsonschema, pytest, pyyaml
+python scripts/validate_manifest.py
+python -m pytest
 ```
 
 A second job, `scripts/verify_voice_audio.py`, downloads every recorded voice
