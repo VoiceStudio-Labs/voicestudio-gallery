@@ -1,11 +1,11 @@
 # VoiceStudio Gallery
 
-The community content repository for **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** —
+The community content repository for **[VoiceStudio](https://github.com/VoiceStudio-Labs/VoiceStudio)** —
 a marketplace of ready-to-use **designed voices** and **community-contributed
 reference voices**, loaded by the app *after install* so the installer stays
 small and content can ship without an app release.
 
-**Browse it:** [debpalash.github.io/omnivoice-gallery](https://debpalash.github.io/omnivoice-gallery/)
+**Browse it:** [voicestudio-labs.github.io/voicestudio-gallery](https://voicestudio-labs.github.io/voicestudio-gallery/)
 lists every voice, with the recorded ones playable in the browser.
 
 ## How the app loads this
@@ -14,11 +14,11 @@ VoiceStudio fetches `manifest.json` at runtime over the **jsDelivr CDN**
 (no rate limits, global cache, works offline once cached):
 
 ```
-https://cdn.jsdelivr.net/gh/debpalash/omnivoice-gallery@main/manifest.json
+https://cdn.jsdelivr.net/gh/VoiceStudio-Labs/voicestudio-gallery@main/manifest.json
 ```
 
 Recorded-voice audio is attached to **GitHub Releases** (CDN-backed, e.g.
-[`voices-v1`](https://github.com/debpalash/omnivoice-gallery/releases/tag/voices-v1))
+[`voices-v1`](https://github.com/VoiceStudio-Labs/voicestudio-gallery/releases/tag/voices-v1))
 and referenced by URL + SHA-256 from the manifest. Every merge to `main` purges
 the jsDelivr cache, so new content reaches the app within minutes. The app caches everything locally and
 keeps working offline; its built-in generated archetypes need no network at

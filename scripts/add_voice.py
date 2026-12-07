@@ -32,7 +32,7 @@ import wave
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
-_REPO = "debpalash/omnivoice-gallery"
+_REPO = "VoiceStudio-Labs/voicestudio-gallery"
 _DEFAULT_RELEASE = "voices-v1"
 _COMMUNITY_PACK = {
     "id": "community-voices",

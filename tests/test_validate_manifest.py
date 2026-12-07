@@ -28,7 +28,7 @@ VOICE = {
     "facets": {"gender": "female", "lang": "Portuguese"},
     "language": "Portuguese",
     "audio": {
-        "url": "https://github.com/debpalash/omnivoice-gallery/releases/download/voices-v1/community_test_voice.wav",
+        "url": "https://github.com/VoiceStudio-Labs/voicestudio-gallery/releases/download/voices-v1/community_test_voice.wav",
         "ref_text": "Olá, tudo bem?",
         "duration": 5.0,
         "sha256": "0" * 64,

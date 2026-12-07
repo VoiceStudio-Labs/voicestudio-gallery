@@ -3,9 +3,9 @@
 ## Supported versions
 
 This repository is content, not a release line: `manifest.json` on `main` is
-the only version [VoiceStudio](https://github.com/debpalash/VoiceStudio) loads,
+the only version [VoiceStudio](https://github.com/VoiceStudio-Labs/VoiceStudio) loads,
 so security fixes always land on `main`. The app that reads it is covered by
-VoiceStudio's own [security policy](https://github.com/debpalash/VoiceStudio/security/policy).
+VoiceStudio's own [security policy](https://github.com/VoiceStudio-Labs/VoiceStudio/security/policy).
 
 ## Reporting a vulnerability
 
@@ -13,7 +13,7 @@ VoiceStudio's own [security policy](https://github.com/debpalash/VoiceStudio/sec
 privately instead:
 
 1. **GitHub Security Advisories** (preferred) —
-   [report a vulnerability](https://github.com/debpalash/VoiceStudio/security/advisories/new)
+   [report a vulnerability](https://github.com/VoiceStudio-Labs/VoiceStudio/security/advisories/new)
    on the VoiceStudio repository, which owns the gallery loader.
 2. **Email** — **security@voicestudio.sh**
 
